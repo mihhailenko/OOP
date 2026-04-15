@@ -4,10 +4,18 @@ using System.Text;
 
 namespace OOP
 {
+    public enum Õppevorm
+    {
+        Päevane,
+        Kaugõpe,
+        Ekstern,
+        AkadeemilinePuhkus
+    }
     public class Õpilane : Isik, ITööline
     {
         public string Kool { get; set; }
         public int Klass { get; set; }
+        public Õppevorm Staatus { get; set; }
 
         private double keskmineHinne;
         public double KeskmineHinne {
@@ -26,6 +34,7 @@ namespace OOP
 
         public int Puudumised { get; set; } = 0;
         public bool SaabEritoetust { get; set; }
+        public TööTüüp VäljamakseTüüp { get; set; } = TööTüüp.Toetus;
 
 
         public double ArvutaPalk()
@@ -52,7 +61,7 @@ namespace OOP
 
         public override void Kirjelda()
         {
-            Console.WriteLine($"Mina olen õpilane {Nimi} ja käin {Klass}. klassis.");
+            Console.WriteLine($"Mina olen õpilane {Nimi} ja käin {Klass}. klassis. Vorm: {Staatus}");
         }
 
     }

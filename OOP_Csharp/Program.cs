@@ -2,35 +2,100 @@
 
 
 
+using System;
+
 namespace OOP
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            //Isik inimene1 = new Isik();
-            //inimene1.Nimi = "Mati";
-            //inimene1.Sünniaasta = 2000;
-            //inimene1.Tervita(); // Väljund: Tere! Mina olen Mati...
 
             List<ITööline> palgasaajad = new List<ITööline>();
 
-            Õpetaja õpetaja1 = new Õpetaja();
-            õpetaja1.Nimi = "Marina";
-            õpetaja1.Sünniaasta = 1995;
-            õpetaja1.Aine = "programmeerimine";
-            õpetaja1.Tunnidkuus = 28;
-            õpetaja1.Tunnitasu = 15;
+            Õpetaja Marina = new Õpetaja();
+            Marina.Nimi = "Marina";
+            Marina.Sünniaasta = 1995;
+            Marina.Aine = "programmeerimine";
+            Marina.Tunnidkuus = 28;
+            Marina.Tunnitasu = 50;
+            
+            Õpetaja Jüri = new Õpetaja { Nimi = "Jüri", Sünniaasta = 1980, Aine = "Programmeerimise alused", Tunnidkuus = 40, Tunnitasu = 40 };
 
-            palgasaajad.Add(õpetaja1);
+            Õpilane Artjom = new Õpilane();
+            Artjom.Nimi = "Artjom";
+            Artjom.Sünniaasta = 2008;
+            Artjom.Puudumised = 7;
+            Artjom.KeskmineHinne = 4.67;
+            Artjom.Klass = 10;
+
+            Õpilane Kati = new Õpilane { Nimi = "Dominic", Sünniaasta = 2009, Puudumised = 120, Klass=9, KeskmineHinne = 2, SaabEritoetust = false };
+
+            // Lisame kõik palgasaajad ühte listi
+
+            palgasaajad.AddRange(new ITööline[] { Artjom, Marina, Kati, Jüri });
+
+
+            // 2. variant täitmine tsükli abil
+            Random rnd = new Random();
+            string[] nimed = { "Maria", "Kati", "Juhan", "Anna", "Siim" };
+
+            for (int i = 0; i < nimed.Length; i++)
+            {
+                Õpilane õpilane = new Õpilane
+                {
+                    // see oli õpetaja vastus aga see võib tekkida kordav andmeid ehk inimesel võivad need dubleerida
+                    //Nimi = nimed[rnd.Next(nimed.Length)],
+                    Nimi = nimed[i],
+                    Klass = rnd.Next(1, 13),
+                    Kool = "TTHK",
+                    KeskmineHinne = rnd.NextDouble() * 5,
+                    Puudumised = rnd.Next(0, 350),
+                    SaabEritoetust = rnd.Next(0, 2) == 1,
+                    Staatus = (Õppevorm)rnd.Next(0, 4)
+
+                };
+                palgasaajad.Add(õpilane);
+            }
+
+            Console.WriteLine("\n--- Õpilase andmed ---");
+            foreach (Isik isik in palgasaajad)
+            {
+                isik.Tervita();
+            }
 
             Console.WriteLine("Väljamaksed:");
             foreach (ITööline isik in palgasaajad) {
 
                 Isik inimene = (Isik)isik;
 
-                Console.WriteLine($"{inimene.Nimi} saab palka: {isik.ArvutaPalk()}");
+                string tüüp = isik.VäljamakseTüüp.ToString().ToLower();
+                Console.WriteLine($"{inimene.GetType().Name} {inimene.Nimi} saab {tüüp}: {isik.ArvutaPalk()}");
             }
+
+
+
+            Direktor direktor = new Direktor
+            {
+                Nimi = "Paul",
+                Aine = "juhtimine",
+                Tunnitasu = 60,
+                Tunnidkuus = 20,
+                Lisatasu = 500
+            };
+            palgasaajad.Add(direktor);
+
+            Koolihaldus minuKool = new Koolihaldus();
+
+            foreach (Isik isik in palgasaajad)
+            {
+                minuKool.LisaInimene(isik);
+            }
+
+            minuKool.KuvaKõik();
+
+
+
 
             //õpetaja1.Kirjelda();
             //õpetaja1.Õpeta();

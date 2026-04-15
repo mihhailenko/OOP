@@ -11,7 +11,10 @@ namespace OOP
 
         public string Aine { get; set; }
 
-        public double ArvutaPalk()
+        public TööTüüp VäljamakseTüüp { get; set; } = TööTüüp.Palk;
+
+
+        public virtual double ArvutaPalk()
         {
             return Tunnitasu * Tunnidkuus;
         }
