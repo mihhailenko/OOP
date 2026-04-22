@@ -12,6 +12,12 @@ namespace OOP
 
         // Avalik omadus (Property) automaatse get/set logikaga
         public string Nimi { get; set; }
+        public static int InimesteKoguarv = 0;
+        public Isik(string nimi) 
+        { 
+            Nimi = nimi;
+            InimesteKoguarv++;
+        }
 
         // Kontrollitud omadus
         public int Sünniaasta
@@ -47,7 +53,7 @@ namespace OOP
 
 
         // Abstraktne meetod – sisu puudub, alamklassid PEAVAD selle ise looma
-        public abstract void Kirjelda();
+        public abstract string Kirjelda();
     }
 
 }

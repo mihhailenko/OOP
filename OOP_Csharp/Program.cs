@@ -1,8 +1,8 @@
 ﻿
 
 
-
 using System;
+using System.Collections.Generic;
 
 namespace OOP
 {
@@ -30,10 +30,13 @@ namespace OOP
             Artjom.Klass = 10;
 
             Õpilane Kati = new Õpilane { Nimi = "Dominic", Sünniaasta = 2009, Puudumised = 120, Klass=9, KeskmineHinne = 2, SaabEritoetust = false };
+            Õpilane olga = new Õpilane("Olga", "TTHK", 5);
+            Õpetaja Mari = new Õpetaja("Mari", "Sotsiaalained", 40);
+
 
             // Lisame kõik palgasaajad ühte listi
 
-            palgasaajad.AddRange(new ITööline[] { Artjom, Marina, Kati, Jüri });
+            palgasaajad.AddRange(new ITööline[] { Artjom, Marina, Kati, Jüri, olga, Mari});
 
 
             // 2. variant täitmine tsükli abil
@@ -48,11 +51,13 @@ namespace OOP
                     //Nimi = nimed[rnd.Next(nimed.Length)],
                     Nimi = nimed[i],
                     Klass = rnd.Next(1, 13),
+                    Sünniaasta = rnd.Next(2007, 2010),
                     Kool = "TTHK",
                     KeskmineHinne = rnd.NextDouble() * 5,
                     Puudumised = rnd.Next(0, 350),
                     SaabEritoetust = rnd.Next(0, 2) == 1,
                     Staatus = (Õppevorm)rnd.Next(0, 4)
+
 
                 };
                 palgasaajad.Add(õpilane);
@@ -95,7 +100,13 @@ namespace OOP
             minuKool.KuvaKõik();
 
 
+            minuKool.Otsi("Paul");
+            minuKool.Otsi(2008);
 
+
+            Console.WriteLine($"Kokku on {Isik.InimesteKoguarv} isikut");
+
+            minuKool.SalvestaFaili("test.txt");
 
             //õpetaja1.Kirjelda();
             //õpetaja1.Õpeta();

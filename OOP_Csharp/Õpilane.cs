@@ -16,6 +16,18 @@ namespace OOP
         public string Kool { get; set; }
         public int Klass { get; set; }
         public Õppevorm Staatus { get; set; }
+        public Õpilane() : base("")
+        {
+
+        }
+
+        public Õpilane(string nimi, string kool, int klass) : base(nimi)
+        {
+            Nimi = nimi;
+            Kool = kool;
+            Klass = klass;
+            Staatus = Staatus;
+        }
 
         private double keskmineHinne;
         public double KeskmineHinne {
@@ -59,9 +71,9 @@ namespace OOP
             Console.WriteLine($"{Nimi} õpib {Kool} {Klass}. klassis.");
         }
 
-        public override void Kirjelda()
+        public override string Kirjelda()
         {
-            Console.WriteLine($"Mina olen õpilane {Nimi} ja käin {Klass}. klassis. Vorm: {Staatus}");
+            return $"Mina olen õpilane {Nimi} ja käin {Klass}. klassis. Vorm: {Staatus}";
         }
 
     }

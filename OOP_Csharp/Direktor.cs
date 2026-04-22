@@ -13,9 +13,9 @@ namespace OOP
             return base.ArvutaPalk() + Lisatasu;
         }
 
-        public override void Kirjelda()
+        public override string Kirjelda()
         {
-            Console.WriteLine($"Mina olen direktor {Nimi}.");
+            return $"Mina olen direktor {Nimi}.";
         }
     }
 }

@@ -13,15 +13,25 @@ namespace OOP
 
         public TööTüüp VäljamakseTüüp { get; set; } = TööTüüp.Palk;
 
+        public Õpetaja() : base("")
+        {
+        }
+        public Õpetaja(string nimi, string aine, double tunnitasu) : base(nimi)
+        {
+            Nimi = nimi;
+            Aine = aine;
+            Tunnitasu = tunnitasu;
+        }
+
 
         public virtual double ArvutaPalk()
         {
             return Tunnitasu * Tunnidkuus;
         }
 
-        public override void Kirjelda()
+        public override string Kirjelda()
         {
-            Console.WriteLine($"Mina olen õpetaja {Nimi} ja ma õpetan: {Aine}.");
+            return $"Mina olen õpetaja {Nimi} ja ma õpetan: {Aine}.";
         }
         public void Õpeta()
         { 
