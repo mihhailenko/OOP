@@ -25,7 +25,20 @@ namespace OOP
             {
                 // Polümorfism teeb siin imesid! 
                 // C# teab ise, kas käivitada Õpetaja või Õpilase Kirjelda() meetod.
-                isik.Kirjelda();
+                Console.WriteLine(isik.Kirjelda());
+            }
+        }
+
+        // ül9
+        public void KuvaAinultÕpilased()
+        {
+            Console.WriteLine("\n--- AINULT ÕPILASED ---");
+            foreach (var isik in inimesed)
+            {
+                if (isik is Õpilane õpilane)
+                {
+                    Console.WriteLine(õpilane.Kirjelda());
+                }
             }
         }
 
@@ -39,7 +52,7 @@ namespace OOP
             {
                 if (isik.Nimi.Contains(otsitavNimi))
                 {
-                    isik.Kirjelda();
+                    Console.WriteLine(isik.Kirjelda());
                     leitud = true;
                 }
             }
@@ -60,7 +73,7 @@ namespace OOP
             {
                 if (isik.Sünniaasta == sünniaasta)
                 {
-                    isik.Kirjelda();
+                    Console.WriteLine(isik.Kirjelda());
                     leitud = true;
                 }
             }

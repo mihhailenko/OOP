@@ -19,16 +19,20 @@ namespace OOP
             InimesteKoguarv++;
         }
 
-        // Kontrollitud omadus
+        // ül8
         public int Sünniaasta
         {
             get { return sünniaasta; }
             set
             {
-                if (value > 1900 && value <= DateTime.Now.Year)
+                if (value >= 1900 && value <= DateTime.Now.Year)
+                {
                     sünniaasta = value;
+                }
                 else
-                    Console.WriteLine("Vigane sünniaasta!");
+                {
+                    throw new ArgumentException("Vigane aasta!");
+                }
             }
         }
 
@@ -39,7 +43,7 @@ namespace OOP
         // Tegevus ehk meetod
         public void Tervita()
         {
-            if (!string.IsNullOrEmpty(Nimi) || sünniaasta != 0)
+            if (!string.IsNullOrEmpty(Nimi) && sünniaasta != 0)
             {
                 sünniaasta = Sünniaasta;
                 Console.WriteLine($"Tere! Mina olen {Nimi} ja ma olen {Vanus} aastat vana. Olen sündinud {Sünniaasta} aastal.");
